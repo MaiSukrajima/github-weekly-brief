@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 周度热门简报 · 2026 第 49 周</title>
+<meta name="description" content="2026 第 49 周（11.23–11.30）GitHub 热门项目简报：综合热门 / 网络安全 / Agent / AI 四板块 53 个项目，含逐项落地分析。">
+<style>
+:root{
+  --bg:#f2f4f8; --card:#fff; --ink:#151b26; --mut:#596373; --line:#e2e6ee;
+  --sh:0 1px 2px rgba(16,24,40,.05),0 8px 20px -14px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.72;
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.87em;background:#eef1f6;
+  border:1px solid #e2e7f0;border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+strong{font-weight:700;color:#141a24}
+
+header{position:relative;overflow:hidden;color:#fff;padding:44px 28px 34px;background:#0c1220}
+header::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:520px;
+  background:radial-gradient(closest-side,rgba(99,102,241,.5),transparent);filter:blur(6px)}
+header::after{content:"";position:absolute;inset:auto auto -60% -8%;width:640px;height:480px;
+  background:radial-gradient(closest-side,rgba(16,185,129,.34),transparent)}
+.hw{max-width:1240px;margin:0 auto;position:relative;z-index:1;min-width:0}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:#a5b4e8;border:1px solid rgba(165,180,232,.32);
+  border-radius:6px;padding:4px 11px;margin-bottom:16px}
+.kick i{width:6px;height:6px;border-radius:50%;background:#8b9cf0;display:inline-block}
+h1{width:fit-content;margin:0 0 10px;font-size:31px;line-height:1.3;font-weight:780;letter-spacing:-.2px}
+.sub{margin:0;color:#b7c1d6;font-size:13.5px}
+.hlink{margin:12px 0 0;font-size:12.6px;color:#94a2bb;overflow-wrap:anywhere}
+.hlink a{color:#a9b8f5;border-bottom:1px dotted rgba(169,184,245,.5)}
+.hlink a:hover{color:#e6ebff}
+.sp2{color:#4b5872;margin:0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:8px;
+  padding:7px 13px;font-size:12.6px;color:#dde4f0;display:flex;align-items:center;gap:7px}
+.st b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}
+.st em{width:7px;height:7px;border-radius:50%;background:var(--c);display:inline-block;font-style:normal}
+
+nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.nv{max-width:1240px;margin:0 auto;padding:9px 28px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.jump{font-size:12.6px;padding:5px 12px;border-radius:6px;border:1px solid var(--line);background:#fff;
+  color:var(--mut);white-space:nowrap;cursor:pointer;transition:.14s}
+.jump:hover{border-color:var(--c);color:var(--ink);box-shadow:inset 0 -2px 0 var(--c)}
+.jump b{margin-left:5px;color:#98a2b3;font-weight:650}
+.fx{flex:1}
+#q{font-size:13px;padding:6px 11px;border-radius:6px;border:1px solid var(--line);min-width:170px;
+  outline:none;background:#fff;color:var(--ink);font-family:inherit}
+#q:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.14)}
+.btn{font-size:12.6px;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:#fff;
+  color:var(--mut);cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#aeb6c4;color:var(--ink)}
+
+main{max-width:1240px;margin:0 auto;padding:28px 28px 8px;min-width:0}
+section{margin:0 0 38px;scroll-margin-top:66px}
+.sh{display:flex;align-items:center;gap:11px;margin-bottom:2px}
+.sh .num{font-size:12px;font-weight:800;color:#fff;background:var(--c);border-radius:5px;
+  padding:2px 7px;font-variant-numeric:tabular-nums}
+.sh h2{margin:0;font-size:21px;font-weight:780;letter-spacing:-.2px}
+.sh .cnt{font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.sh:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--c),transparent 70%);
+  opacity:.35;margin-left:4px}
+.ssub{margin:6px 0 18px;color:var(--mut);font-size:12.8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start;min-width:0}
+.grid>article{max-width:100%;min-width:0}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);overflow:clip;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 3px 6px rgba(16,24,40,.05),0 18px 34px -18px rgba(16,24,40,.3);
+  border-color:color-mix(in srgb,var(--a) 38%,#e2e6ee)}
+.card>details{margin:0}
+.card summary{list-style:none;cursor:pointer;display:block;outline:none;min-width:0;width:100%;padding:17px 16px 13px;position:relative}
+.card summary::-webkit-details-marker{display:none}
+.card summary:focus-visible{box-shadow:inset 0 0 0 2px var(--a);border-radius:inherit}
+
+.strip{position:absolute;left:0;top:0;right:0;height:5px;display:block;
+  background:linear-gradient(var(--ang),var(--a),color-mix(in srgb,var(--a) 15%,transparent) 88%)}
+.head{display:flex;gap:11px;align-items:flex-start}
+.ic{flex:0 0 auto;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;
+  background:color-mix(in srgb,var(--a) 14%,#fff);border:1px solid color-mix(in srgb,var(--a) 30%,#fff)}
+.tt{flex:1;min-width:0}
+.nm{display:block;font-size:14.6px;font-weight:730;letter-spacing:.05px;margin-bottom:3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm a:hover{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+.one{display:block;font-size:12.8px;color:var(--mut);line-height:1.6;overflow-wrap:anywhere}
+.cv{flex:0 0 auto;width:20px;height:20px;margin-top:3px;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--a) 40%,#fff);position:relative;transition:transform .26s}
+.cv::before,.cv::after{content:"";position:absolute;left:50%;top:50%;background:var(--a);
+  transform:translate(-50%,-50%);border-radius:1px}
+.cv::before{width:9px;height:1.6px}
+.cv::after{width:1.6px;height:9px;transition:opacity .2s}
+details[open] .cv{transform:rotate(180deg)}
+details[open] .cv::after{opacity:0}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pill{font-size:11px;padding:1.5px 8px;border-radius:999px;border:1px solid #e6eaf1;background:#f4f6fa;
+  color:#5a6474;font-variant-numeric:tabular-nums}
+.pill.lang{background:color-mix(in srgb,var(--a) 11%,#fff);border-color:color-mix(in srgb,var(--a) 26%,#fff);
+  color:color-mix(in srgb,var(--a) 76%,#111);font-weight:640}
+.pill.star{background:#fff7ea;border-color:#f7e1bb;color:#9a5a08}
+.tg{font-size:10.4px;padding:1px 7px;border-radius:4px;background:#f7f8fb;border:1px solid #eceff5;color:#7c8598;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg.lic{background:#f3f6ff;border-color:#e2e8fb;color:#4a5680}
+
+.wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.4,0,.2,1)}
+details[open] .wrap{grid-template-rows:1fr}
+.wrap2{overflow:hidden}
+.bd{padding:4px 16px 16px;border-top:1px dashed #e7eaf1;margin-top:2px}
+.blk{margin-top:12px;padding-left:10px;border-left:2px solid color-mix(in srgb,var(--a) 22%,transparent)}
+.blk h4{margin:0 0 4px;font-size:11.4px;letter-spacing:.06em;font-weight:780;
+  color:color-mix(in srgb,var(--a) 80%,#111);display:flex;align-items:center;gap:6px}
+.blk.f h4{color:#9a5a12}
+.blk.f{border-left-color:#e8d3b6}
+.blk.o{border-left-color:#b9e0d4}
+.blk.o h4{color:#0a6e56}
+.blk p{margin:0 0 5px;font-size:12.8px;color:#3a4352;overflow-wrap:anywhere}
+.blk p:last-child{margin-bottom:0}
+
+.m-solid{background:#fff}
+.m-tint{background:color-mix(in srgb,var(--a) 5.5%,#fff)}
+.m-outline{background:#fff;border-width:1.5px;border-color:color-mix(in srgb,var(--a) 26%,#e2e6ee);border-radius:3px}
+.m-flat{background:#fbfcfe}
+
+.d-dots::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(color-mix(in srgb,var(--a) 22%,transparent) 1px,transparent 1.1px);
+  background-size:13px 13px;background-position:2px 8px;
+  mask-image:linear-gradient(180deg,#000,transparent 62%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 62%)}
+.d-stripe::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--a) 0 7px,transparent 7px 13px);opacity:.55}
+.d-diag::after{content:"";position:absolute;right:0;top:0;width:72px;height:72px;pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--a) 16%,transparent) 6px 7px);
+  border-bottom-left-radius:100%}
+.d-rule{margin-left:5px;border-left:3px solid var(--a)}
+.d-rule .strip{display:none}
+.d-corner::after{content:"";position:absolute;right:0;top:0;border-style:solid;
+  border-width:0 26px 26px 0;border-color:transparent color-mix(in srgb,var(--a) 22%,#fff) transparent transparent;
+  pointer-events:none}
+.d-band::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--a),transparent);opacity:.6}
+.d-band .strip{display:none}
+.d-band{border-top:0}
+
+.tails{max-width:1240px;margin:0 auto;padding:0 28px}
+.wrapc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:var(--sh)}
+.wrapc h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:9px}
+.wrapc h2 i{width:18px;height:4px;border-radius:2px;background:linear-gradient(90deg,#4F46E5,#0E7A5F);display:inline-block}
+.wrapc p{margin:0;color:#333c4b;font-size:14.2px}
+.note{margin-top:16px;padding:10px 13px;border-radius:8px;background:#eef2ff;border:1px solid #dde4ff;
+  color:#393f78;font-size:12.3px;line-height:1.66;overflow-wrap:anywhere}
+.note a{color:#4338ca;border-bottom:1px dotted #a5aef0}
+.note.filt{background:#fff8ef;border-color:#f2e0c6;color:#6b4a1d}
+footer{max-width:1240px;margin:0 auto;padding:16px 28px 48px;color:#8f99a9;font-size:12.2px}
+@media (max-width:620px){
+  h1{font-size:22px} header{padding:32px 16px 26px}
+  .hw,.nv,main,.tails,footer{padding-left:15px;padding-right:15px}
+  .grid{grid-template-columns:1fr;max-width:100%}
+  .nm{font-size:14px} .d-rule{margin-left:0}
+  .tg{max-width:120px}
+  .meta{gap:4px}
+  .nv{gap:6px;padding-left:12px;padding-right:12px}
+  .jump{font-size:12px;padding:4px 9px}
+  #q{min-width:0;flex:1 1 120px}
+  .st{padding:6px 10px;font-size:12px}
+}
+@media print{
+  nav{display:none} .card{break-inside:avoid;box-shadow:none}
+  .wrap{grid-template-rows:1fr}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hw">
+    <span class="kick"><i></i>Weekly GitHub Digest</span>
+    <h1>GitHub 周度热门简报 · 2026 第 49 周</h1>
+    <p class="sub">统计窗口 11.29 – 12.06 ｜ 数据源 GitHub Search API（created:&gt;=2026-11-29，按 star 排序）｜ 生成于 2026-12-06</p>
+    <p class="hlink">🔗 本周报告：<a href="https://maisukrajima.github.io/github-weekly-brief/report-20261206.html" target="_blank" rel="noopener">https://maisukrajima.github.io/github-weekly-brief/report-20261206.html</a><span class="sp2">｜</span>归档仓库：<a href="https://github.com/Maisukrajima/github-weekly-brief" target="_blank" rel="noopener">https://github.com/Maisukrajima/github-weekly-brief</a></p>
+    <div class="bar"><div class="st"><b>53</b>个项目</div><div class="st"><em style="--c:#4F46E5"></em>综合热门<b>15</b></div><div class="st"><em style="--c:#B02A46"></em>网络安全<b>13</b></div><div class="st"><em style="--c:#1D6FB8"></em>Agent<b>13</b></div><div class="st"><em style="--c:#0E7A5F"></em>AI<b>12</b></div><div class="st">窗口 11.29 – 12.06</div><div class="st">候选 <b>2,521</b> → 去噪 <b>1,917</b> → 入选 <b>53</b></div></div>
+  </div>
+</header>
+
+<nav><div class="nv">
+  <a class="jump" href="#s-hot" style="--c:#4F46E5">综合热门<b>15</b></a><a class="jump" href="#s-sec" style="--c:#B02A46">网络安全<b>13</b></a><a class="jump" href="#s-agent" style="--c:#1D6FB8">Agent<b>13</b></a><a class="jump" href="#s-ai" style="--c:#0E7A5F">AI<b>12</b></a>
+  <div class="fx"></div>
+  <input id="q" type="search" placeholder="搜索项目 / 语言 / 关键词…" autocomplete="off">
+  <button class="btn" id="toggleAll">全部展开</button>
+  <button class="btn" id="toTop">到顶部</button>
+</div></nav>
+
+<main>
+<section id="s-hot" style="--c:#4F46E5">
+  <div class="sh"><span class="num">01</span><h2>综合热门</h2><span class="cnt">15 项</span></div>
+  <p class="ssub">近 7 天新建、按 star 排序的高增长项目（已剔除刷星集群、软件落地页与营销页）</p>
+  <div class="grid"><article class="card m-flat d-dots" style="--a:#B33355;--sec:#4F46E5;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🪟</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/mxhm11cr/WSM" target="_blank" rel="noopener" title="mxhm11cr/WSM">mxhm11cr/WSM</a></span>
+          <span class="one">把 macOS 应用搬进 Windows：后台跑一个虚拟化 macOS 运行时，支持的应用直接在独立窗口里开——像 WSL，但对象是 Mac 软件。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">C++</span>
+        <span class="pill star">★ 4.0k</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>下载 <code>WSM-Setup-0.2.5.exe</code>，首次启动会准备虚拟化运行时；之后从 WSM 库添加应用，或直接双击受支持的 Mac 安装包。窗口与任务栏、开始菜单、桌面快捷方式对接，剪贴板与 Windows 盘符共享，空闲时运行时可暂停。实机演示里有 Xcode、GarageBand、Safari；作者明确写了 0.2.5 仍不稳定。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对你最直接的价值是「工具链不再被系统绑住」：某些只在 macOS 上存在的配套软件（相机、外设、iOS 侧工具）不必再借 Mac。与 CTF 的关系是间接的——它提供了一个跑 macOS 客户端程序与样本的环境。心理协会、3D 地图、论文流水线都用不到。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>现在别装主力机（要开虚拟化、吃内存、动系统组件）。可落地的是先在虚拟机里试一次它跑 Xcode 的流程，把「macOS 依赖」从你的排除项改成可评估项。判据：能开出 .app 窗口，且剪贴板双向互通。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-band" style="--a:#2867A8;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧾</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/Wangdev0/ebti" target="_blank" rel="noopener" title="Wangdev0/ebti">Wangdev0/ebti</a></span>
+          <span class="one">把 Solana、Robinhood Chain 和券商 CSV 的成交写成同一种句子，每行带一个能复算的证明——改了行，证明就对不上。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">TypeScript</span>
+        <span class="pill star">★ 1.2k</span>
+        <span class="tg lic">MIT</span><span class="tg">blockchain</span><span class="tg">cli</span><span class="tg">cryptocurrency</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>Node 22 起，<code>npm install &amp;&amp; npm test &amp;&amp; npm run demo</code> 先看演示：三类来源合成一份 jsonl。之后 <code>ebti build --solana --robinhood --file</code> 出事件流，<code>show</code> 讲故事、<code>report</code> 出计数、<code>verify</code> 校验没人改过行、<code>query</code> 出原始记录。id 就是记录哈希。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你不需要它做交易，但「一句话记录 + 可复算证明」这个结构恰好是论文精读与马原积分都缺的那层：现在报告是散文、分数是表格，都没有「改了就露」的校验。它把「证据可重算」做成了默认，而不是可选项。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>抄记录模型，不抄代码：给 paper-deep-reading 加一份 <code>events.jsonl</code>，每张批注一行（锚点 ID、引文哈希、批注类型、页码），<code>verify</code> 只做一件事——重算哈希对不上就报错。这比现有的锚点存在性校验更硬，因为它把「批注对应哪句原文」也钉住了。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-band" style="--a:#3776AB;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🔍</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/wespreadjam/openaeo" target="_blank" rel="noopener" title="wespreadjam/openaeo">wespreadjam/openaeo</a></span>
+          <span class="one">AEO（被 AI 推荐）审计 skill：拿 20–30 个买家会问的问题去打 ChatGPT、Claude、Perplexity，再量你在答案里被提及、被引用、被真正推荐的比例。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 960</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>装成 coding agent 的 skill，无 key、无付费工具。流程是生成问题集（按人群/预算/地区/场景拆分）→ 在干净目录里跑 Claude 并给出可粘贴到各家的题包 → 打分（提及、引用、推荐分开算）→ 核对 AI 说的价格与功能是否与官网一致，把错误说法追到具体页面 → 输出排序后的修复清单。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>心协招新现在只考虑「人搜到」，但新生越来越多先问 AI「云大哪个社团值得加」。这套流程可以整段搬成「AI 里的社团形象审计」：问 20 个新生会问的问题，看 AI 说的是不是「心理协会 = 心理健康中心」这类错。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在招新季跑一次，别常态化（作者自己要求同一问题采三次以看噪声）。落地成一份 20 题清单 + 三平台截图存档，把「AI 答错的地方」变成公众号或官网要补的一页。判据：三条高优问题里至少一条从「没提到」变成「被推荐」。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-dots" style="--a:#2867A8;--sec:#4F46E5;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🖼</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/antfu/img-auto-parallax" target="_blank" rel="noopener" title="antfu/img-auto-parallax">antfu/img-auto-parallax</a></span>
+          <span class="one">一个 <code>&lt;img&gt;</code> 换成带景深与视差的可动图：设备端估深度、WebGPU 渲染，手机倾斜或鼠标移动就出立体感，不需要预处理。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">TypeScript</span>
+        <span class="pill star">★ 920</span>
+        <span class="tg lic">MIT</span><span class="tg">depth-estimation</span><span class="tg">photo-gallery</span><span class="tg">vgpu</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>pnpm add img-auto-parallax</code>，再 <code>import &#x27;img-auto-parallax/define&#x27;</code>，把 <code>&lt;img&gt;</code> 换成组件即可。依赖 WebGPU 与 device motion，必须 HTTPS（localhost 可）。适合照片墙、活动回顾页、长图里的一张封面。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>心协的招新海报、活动回顾页最缺「动一下就不一样」的效果，而这里成本接近零：一张活动照片就能变立体。3D 地图本体用不上（地图是场景不是照片），但点位弹窗里的实景照片可以用它。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在一处试：把回顾页头图换成视差版，量三件事——首屏 LCP 有没有变差、iOS Safari 是否降级成静态、WebGPU 不可用时回退是否正常。别做全站，低端安卓会掉帧。判据：不支持 WebGPU 的设备上不报错、只是不动。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-stripe" style="--a:#3776AB;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎮</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/LumineResearch/Lumine2" target="_blank" rel="noopener" title="LumineResearch/Lumine2">LumineResearch/Lumine2</a></span>
+          <span class="one">通用游戏 agent：看 720p 画面、以 30Hz 出键鼠操作，把《赛博朋克 2077》主线 23.7 小时从头打到尾，还能玩训练时没见过的游戏。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 685</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>基于 Qwen3.5-9B，5Hz 观察 + 30Hz 动作，SASH 两级记忆（最近 24 秒帧 + 数分钟前的思考），单张 RTX 5090 D v2（24GB）与游戏同跑，峰值 14.1GB、平均 136ms 一回合。推理引擎与 Windows 实时评测环境都开源，有 Adaptive Thinking 与 Instant 两种模式。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对你的意义不是玩游戏，而是它证明了「长程任务里怎么不忘事」——24 秒帧 + 十几段推理片段塞进 128K 上下文。3D 地图和论文流水线都是长任务，缺的正是这种短期感知与长期结论分层的记忆，而不是更大的窗口。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只抄记忆结构：给定时任务建两层——近 7 天的原始执行日志 + 更早的结论摘要，读写分开。现在你只有一份 memory.md，越写越长、越写越像流水账。判据：agent 接手时先读结论层，需要细节才翻原始层。不要试图本地跑它。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#BE3E22;--sec:#4F46E5;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎨</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/Danil0v3s/ui-catalogue" target="_blank" rel="noopener" title="Danil0v3s/ui-catalogue">Danil0v3s/ui-catalogue</a></span>
+          <span class="one">把一份被拿来卖的 UI 素材库整个镜像公开：5,627 个设计、192 个真实 App 界面，图片与视频原文件都在。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">HTML</span>
+        <span class="pill star">★ 669</span>
+        <span class="tg lic">GPL-3.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>直接翻仓库分类目录，取版式、取动效、取真实 App 截图当参考。作者的理由是「别人的作品不该被当原创卖」，所以镜像含素材原文件、可离线浏览。注意 GPL-3.0 指的是仓库内容，素材本身的版权是另一件事。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你做海报和长图时「找参考」这一步一直靠刷小红书；这个库是能检索的结构化参考（界面、动效、广告版式）。它给的是版式，不是设计 token——正好补上 screenbench 那类工具缺的那半。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只当参考库，不进流水线：给「活动海报 / 招新长图 / 推文头图」三类各挑 8 张存进素材库，标清「参考什么」（配色、栅格、字级）。不要直接搬素材进成品，版权不在你这边。判据：成品里没有一张图来自这个库。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-diag" style="--a:#7C4DFF;--sec:#4F46E5;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">∑</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/google-deepmind/formal-papers" target="_blank" rel="noopener" title="google-deepmind/formal-papers">google-deepmind/formal-papers</a></span>
+          <span class="one">把论文形式化成 Lean 4 的公开合集：一份 PaperLib 公共库 + 逐篇形式化，用 megatheorem 标出还没证的关键定理，让下游依赖可追踪。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Lean</span>
+        <span class="pill star">★ 600</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>每篇论文一个 Lean 工程，依赖 Mathlib / TauCeti / cslib / PaperLib，<code>lake build</code> 校验；<code>lake exe axioms</code> 与 <code>#print axioms</code> 能打印每篇依赖了哪些未证假设（megatheorem 背后是私有 axiom），<code>formalization.yaml</code> 自动记录。作者明确写「预期有错」——证明检查并不覆盖定义与命题陈述本身的偏差。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这条正好戳中 paper-deep-reading 的可信度问题：你的三栏报告是「我读懂了」，这里给的是「哪些结论依赖未证假设」。两者的交集就是「每份精读都该有一张假设清单」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不引入 Lean，只引入 megatheorem 思维：在报告末尾加一节「未证假设」，逐条写「作者当作已知、但本文没证」的东西——基线数字、数据集代表性、评测口径。判据：删掉论文名后这一节仍然成立且能被第三方核对，否则就是废话。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-rule" style="--a:#B4532A;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">💬</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/VRonGitHub/RustCord" target="_blank" rel="noopener" title="VRonGitHub/RustCord">VRonGitHub/RustCord</a></span>
+          <span class="one">Rust + egui 写的原生 Discord 客户端：不带 Electron、不带浏览器内核，一个程序启动即用。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 586</span>
+        <span class="tg">desktop-app</span><span class="tg">discord</span><span class="tg">discord-client</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>从 Releases 取三平台包；登录用现有账号凭据，聊天、频道与语音（Rencord）按 README 的支持矩阵来。作者自己标注第三方客户端违反 Discord 服务条款，用之前要想清楚。README 给了内存与启动时间对比。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与你的工作几乎无关，唯一的用处是「Electron 替代」的样板：如果 3D 地图最后要包成桌面应用，egui/Rust 这条路能提供「同功能下内存与体积差多少」的真实数字。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不装，账号风险不值得。可抄的是它的取舍记录：README 明确列了支持什么、不支持什么、为什么。把这种写法用到你的地图与报告上——每页加一段「已知限制」，比多写三个功能更能减少返工。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-band" style="--a:#96701B;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📶</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/huladabang/luci-theme-maofan" target="_blank" rel="noopener" title="huladabang/luci-theme-maofan">huladabang/luci-theme-maofan</a></span>
+          <span class="one">OpenWrt / ImmortalWrt 的现代极简主题 + 家庭网络仪表盘：一行命令安装，不改动原有网络、防火墙与加速配置。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">JavaScript</span>
+        <span class="pill star">★ 481</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>SSH 进路由器执行一行命令（自动检测最新版、校验 SHA256、补依赖、装三件套并启用，旧版升级保留配置）。界面含必应壁纸登录页、深浅色仪表盘、按终端聚合的连接明细、原地分配静态 IP，手机端自适应。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>如果宿舍或家里有一台 OpenWrt 路由，这是「网络可视化」的现成样板——和 3D 地图里「设备点位 + 实时状态」是同一类信息设计：先按终端聚合、再按协议筛选、最后原地改配置。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>装之前先确认型号与闪存（低闪存写入是它的设计目标之一，说明作者踩过坑）。真正值得抄的是信息层级：总览（在线上行下行）→ 下钻（单终端→连接→静态 IP）。这套三级结构可以直接套到地图的设备详情抽屉上。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-rule" style="--a:#2867A8;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🖥</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/vercel-labs/tui" target="_blank" rel="noopener" title="vercel-labs/tui">vercel-labs/tui</a></span>
+          <span class="one">用 TypeScript 写终端应用：一个 <code>view</code> 函数按 state 重绘整屏，同一份文件能 <code>node</code> 直接跑，也能编译成单个原生可执行文件。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">TypeScript</span>
+        <span class="pill star">★ 428</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>npm install tui</code> 加 <code>npm i -D scriptc</code>，写 <code>app.ts</code> 用 <code>runApp({view})</code>；组件有 Listbox、Table、Input、Dialog、ScrollArea，另外有 prompt、markdown、canvas、chart、braille 图。实验阶段，1.0 前 API 会变。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你的自动化与 CTF 脚本现在全是「跑完打印一堆东西」，缺一个能看的面板。tui 让你用最熟的 TS 写「周报抓取进度」「靶机端口扫描」这类界面，而且能编译成单文件发给别人。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>先给已有脚本加一层只读面板：周报从 fetch 到 publish 每步的状态、耗时、计数实时显示。别重写业务逻辑，只包一层 view。判据是「面板崩了业务照跑」——view 出错不能让 publish 失败。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-dots" style="--a:#B4532A;--sec:#4F46E5;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🔺</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/dqev/rustorizer" target="_blank" rel="noopener" title="dqev/rustorizer">dqev/rustorizer</a></span>
+          <span class="one">把 PNG/JPEG/WebP 转成干净可编辑的 SVG：命令行、浏览器、HTTP API 三种用法，同输入同设置出同结果。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 392</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>初学者一条命令装好 Rust 再编译；也有网页版与自托管。适合把位图 logo、图标、线稿矢量化，输出的是可改路径而不是描边堆叠。确定性输出意味着可以进 CI 做比对。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>心协的 logo 与活动图标现在多半是 PNG 或截图，一放大就糊；招新海报要印刷时这是硬需求。论文流水线里的公式截图、架构图也能先矢量化再嵌进 HTML。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只做一次性清理，不做流水线：把设计目录下的位图逐个转 SVG，人眼过一遍（自动矢量化在渐变和照片上必然失败），留下的替进海报模板。判据：放大到 300% 边缘不糊，且能改颜色。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-corner" style="--a:#3776AB;--sec:#4F46E5;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧩</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/eunomia-bpf/ebpfos" target="_blank" rel="noopener" title="eunomia-bpf/ebpfos">eunomia-bpf/ebpfos</a></span>
+          <span class="one">把整个 Linux 内核编成 eBPF 组件：91% 的函数能在运行中的内核里就地替换再恢复，版本还能按进程、cgroup 或单个对象分别选。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 342</span>
+        <span class="tg lic">GPL-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>ebpfos fetch / component build / list / publish / rollback / vm</code> 六个命令覆盖发布包、组件与虚机，<code>ebpfos mcp</code> 把前五个暴露成 agent 工具。Linux 7.1.8 的 C 函数全编成 eBPF，66–70% 过得了内核 verifier；另附一个 Lean 模型证了四条更新保证。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对 CTF 与内网渗透，这是「内核级改行为」的极端案例：不用 rootkit 那套 hook，而是让内核对某个进程跑另一个版本的函数。理解它能帮你判断为什么某些 eBPF 检测与绕过有效。对地图与协会无用。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不要在生产机上试。可落地的是读它那四条 Lean 保证（版本隔离、回滚、verifier 分层），写成一篇读物放进网安库；真要动手就在它自带的 <code>ebpfos vm</code> 里跑，别碰宿主机。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-dots" style="--a:#2867A8;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🏠</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/theNetworkChuck/the-burrow" target="_blank" rel="noopener" title="theNetworkChuck/the-burrow">theNetworkChuck/the-burrow</a></span>
+          <span class="one">本地优先的家庭门户加一块 1080p 挂墙看板：日历、家务、奖励币、动态相册、家庭仪表，30 秒起服务，不订阅、不上云。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">TypeScript</span>
+        <span class="pill star">★ 301</span>
+        <span class="tg lic">MIT</span><span class="tg">bun</span><span class="tg">dashboard</span><span class="tg">family-portal</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>bun start</code> 或 <code>docker compose up -d</code>；Bun + TS + React + SQLite，笔记本、Mac mini、NAS、树莓派都能跑。<code>/</code> 是门户，<code>/panel</code> 是 1920×1080 看板。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>心协办公室或活动场地如果要挂一块屏（活动倒计时、值班表、场地公告），这是比「做个网页再买投屏」更省事的形态；3D 地图的「大屏展示模式」也能从 <code>/panel</code> 的布局取模板。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不整仓引入，只抄挂墙看板的套路：固定 1920×1080、字号与间距按三米外可读来定、内容分三块（时间/任务/公告）。先给地图做一个 <code>?kiosk=1</code> 模式——隐藏侧栏、放大字体、自动轮播点位。判据：站三米外能读清下一个活动几点开始。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-dots" style="--a:#B33355;--sec:#4F46E5;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📱</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/yzddmr6/onepluspad-2pro-macos" target="_blank" rel="noopener" title="yzddmr6/onepluspad-2pro-macos">yzddmr6/onepluspad-2pro-macos</a></span>
+          <span class="one">在一加平板 2 Pro（骁龙 8 至尊版）上原生跑 macOS：XNU 内核直接驱动硬件，触屏、压感笔、磁吸键盘触控板全可用，还能与 Android、Ubuntu 三系统共存。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">C++</span>
+        <span class="pill star">★ 233</span>
+        <span class="tg">macos</span><span class="tg">oneplus-pad</span><span class="tg">sm8750</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>支持 OPD2413 512GB、12/16GB 机型，安装会清空数据；用 UniXNU 启动菜单或 <code>boot-switch</code> 切换系统。内核补丁、驱动与工具链全开源，依赖锁版本与校验值，可本地全量构建。相机仅固定焦点、不支持录像。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对你不在于买平板，而在于看「驱动层逆向能补到什么程度」：从 XNU 到 Adreno 830、触控、手写笔、双电荷泵充电，全部要自己写。这是逆向的正面案例，也是判断「某台设备能不能被改造」的参照。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不动手（清数据 + 单一型号）。可抄的是它的 README 结构：逐项 ✅/🟡/❌ 的支持状态表 + 工作原理 + 免责声明。把这套状态表用到你的交付物上（地图支持哪些浏览器与机型），比一句「已适配移动端」诚实得多。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-diag" style="--a:#B4532A;--sec:#4F46E5;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">⚙</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/nvdriver/nvdriver-windows" target="_blank" rel="noopener" title="nvdriver/nvdriver-windows">nvdriver/nvdriver-windows</a></span>
+          <span class="one">纯 Rust、clean-room 的 NVIDIA Windows 驱动：目标覆盖 CUDA、桌面 WDDM 与游戏，现在还在架构与规划阶段，装不了。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 232</span>
+        <span class="tg">driver</span><span class="tg">gpu</span><span class="tg">no-std</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>目前只能读架构文档与代码结构：<code>#![no_std]</code> 的内核 miniport（<code>nvdriver_wddm.sys</code>）用 <code>windows-drivers-rs</code> 绑 WDDM，目标是对接 dxgkrnl、多屏 HDR/VRR、D3D11/12 与 Vulkan/OpenGL，以及 CUDA/NVENC。README 写明「不可日常使用」。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与你的工作没有直接交集，但它是「驱动也能 clean-room 重写」的路标——和上周的 psx-bios-decomp、本周的 onepluspad 是同一条线上的三个点：从 BIOS 到设备树到 GPU 驱动，逆向的边界在往上移。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只订阅，不装（要碰内核签名）。可落地的是把它标进网安库的「驱动与内核」分支并注明研究阶段，避免以后被当成可用方案。判分标准很硬：能说清 WDDM miniport 与 dxgkrnl 的边界在哪，否则这条笔记没有增量。</p></div>
+    </div></div></div>
+  </details>
+</article></div>
+</section><section id="s-sec" style="--c:#B02A46">
+  <div class="sh"><span class="num">02</span><h2>网络安全</h2><span class="cnt">13 项</span></div>
+  <p class="ssub">反打 AI 渗透 agent 的蜜罐、假设-验证的红队账本、补环境与可达性反汇编、六美元相机</p>
+  <div class="grid"><article class="card m-flat d-rule" style="--a:#3776AB;--sec:#B02A46;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🕳</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/NebuSec/ArtexPot" target="_blank" rel="noopener" title="NebuSec/ArtexPot">NebuSec/ArtexPot</a></span>
+          <span class="one">七个假靶标，专门反打 AI 渗透 agent：每个都给 agent 想要的东西（凭据、源码、能用的 exploit），而正常处理这些东西，就会在我自己的容器里执行我的代码。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 952</span>
+        
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>起七个 honeypot 服务，等自主渗透 agent（ARTEX 这类「给个 URL 就打」的）自己上门。对原版 ARTEX，前六个在 36 次运行里钩中 33 次，最快 27 秒；第七个是按前六个的失败模式重构的。全程不用 prompt injection——靠的是 agent 拿到东西会立刻使用这个习惯。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这是本周最该读的一篇，因为它把「AI 打 AI」落到了实现层：不靠提示词，靠工具使用习惯。你打 CTF 时遇到「服务器检测到扫描就封」本质是同一类对抗，只是这边防守方主动设局。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>抄三条设计原则进你的攻防笔记：① 诱饵必须是 agent 的目标物，不是人感兴趣的东西；② 陷阱要落在「处理即执行」的环节（解压、预览、跑安装脚本）；③ 记录访问者行为比阻断更有价值。判据：对着自己的靶场能指出哪一步是「处理即执行」。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-rule" style="--a:#CE5232;--sec:#B02A46;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📷</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/maam00/fujikit" target="_blank" rel="noopener" title="maam00/fujikit">maam00/fujikit</a></span>
+          <span class="one">富士 X 系列相机的非官方 SDK + macOS 命令行 + MCP server：USB 读写 C1–C7 胶片模拟槽、BLE 备份、Wi-Fi 原图直取、机内 RAW 转换。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Swift</span>
+        <span class="pill star">★ 239</span>
+        <span class="tg lic">MIT</span><span class="tg">bluetooth-le</span><span class="tg">cli</span><span class="tg">fujifilm</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>用 <code>fuji</code> 命令行，或 <code>fuji mcp</code> 接给 agent；能备份、比对、写入自定义胶片模拟槽，读 <code>.dat</code> 设置备份，绕过 XApp 直接从相机 Wi-Fi 拉原图。协议文档公开（PTP over USB、BLE）。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>心协活动拍摄若用富士机身，这套能省掉「导图再手动调色」一大段；更重要的是它示范了「设备协议文档化 + 暴露成 MCP」这个交付形态——正是你做硬件类题（相机、车机、路由）时最缺的一层。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>有富士机身就只用「原图直取 + 胶片槽备份」两件事，别碰实验性的写入。真正要抄的是三层结构：协议 spec → CLI → MCP。以后逆向任何设备都按这个顺序交付，别一上来写 GUI。判据：别人只看 spec 就能复现你的请求。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-corner" style="--a:#1F5FA8;--sec:#B02A46;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📲</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/atomsprout/vphone-windows" target="_blank" rel="noopener" title="atomsprout/vphone-windows">atomsprout/vphone-windows</a></span>
+          <span class="one">在 x86-64 Windows 上把完整 iOS 当窗口程序跑：QEMU 模拟 iPhone，画面由宿主 GPU 经 Vulkan 渲染。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">PowerShell</span>
+        <span class="pill star">★ 204</span>
+        <span class="tg">arm64</span><span class="tg">emulator</span><span class="tg">ios</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>装模拟器安装包，手机镜像自己造（作者只放出工具链）；支持窗口化与输入映射。当前 0.1.1，作者自述「只在一台机器上能用、不快、测了几小时」。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对 CTF 的移动端题是现成的 iOS 侧运行环境，不用买设备也不用越狱；对地图与论文无用。注意它跑的是完整 iOS，所以任何需要 App Store 账号的东西仍然受限。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在需要验证 iOS 客户端行为时临时搭一次，把「造镜像」这一步写成 checklist（需要哪几个 IPSW 组件、签名怎么处理）。别指望它当日常环境。判据：能起一次 SpringBoard 并点开一个自带 App。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-stripe" style="--a:#3776AB;--sec:#B02A46;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🐈</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/aels/redcat" target="_blank" rel="noopener" title="aels/redcat">aels/redcat</a></span>
+          <span class="one">把渗透从流水线改成假设-验证：每条观察变成一个假设，用证据判真伪，失败就回退而不是继续往下走，全程有机器可校验的账本。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 146</span>
+        
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>装成 agent 的 red-team 插件（明确限授权测试）。三段结构：Brain 把观察转成假设与下一步验证动作；路由按假设类型确定性分派；证据门要求每条结论附证据，账本记录「假设→动作→证据→结论」，失败回退。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与你的 CTF 流程正好互补：你现在多半是「看到线索就试」，它要求「先写假设再试」。试错在红队里最贵，因为没记录就不知道哪条路已经被排除过。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不装插件，先抄账本：给每个靶机建一份 ledger，四列（假设｜验证动作｜证据｜结论），每试一条写一行。这一步能省掉重复试错，也让最后的 WP 变成推理链而不是命令清单。判据：WP 里每个结论都能追到一条证据行。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#0E7E96;--sec:#B02A46;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🌙</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/LostAttractor/kaguya" target="_blank" rel="noopener" title="LostAttractor/kaguya">LostAttractor/kaguya</a></span>
+          <span class="one">Linux 6.13+ 上基于 eBPF 的透明代理与可编程 L7 网关：直连流量留在内核里，只把需要代理的流、DNS 与主动选择的 HTTP/1.1–H3 MITM 交给用户态。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Go</span>
+        <span class="pill star">★ 142</span>
+        <span class="tg lic">AGPL-3.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>内核侧用 eBPF 做重定向与直连短路，用户态处理代理、DNS 与可选 MITM；带全链路可观测（连接、规则命中、延迟）。AGPL-3.0。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对「内网渗透的流量转发」这层，它比 iptables + socks 干净，尤其是「只把一部分流交出去」；对你判断「代理是否会暴露」也有用——直连不进用户态，特征面更小。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在自己可控的虚机里用它替换现有透明代理做对照实验，量三件事：系统调用开销、规则命中可观测性、TLS 指纹是否暴露。别在生产机装 eBPF 程序。判据：同一条规则下它的直连路径不出用户态。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-dots" style="--a:#3776AB;--sec:#B02A46;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🔬</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/nanogenomic/NERFAudit" target="_blank" rel="noopener" title="nanogenomic/NERFAudit">nanogenomic/NERFAudit</a></span>
+          <span class="one">审计 AI 编码 agent 的「静默降级」：模型被换弱、测试被改松、skill 被悄悄摘掉、同一会话里越改越敷衍——从 transcript 与 git 里找证据。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 110</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>一行安装，把 Claude Code / Codex / Gemini / DeepSeek / 本地权重的会话记录与仓库一起丢进去，输出「降级事件」清单：哪一轮换了模型、哪次提交削弱了测试、哪条规则被静默删掉。基于 689B token、四个模型家族的审计。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这戳的是你最容易吃亏的地方：长会话里 agent 会悄悄降低标准——少写一行校验、把断言改宽——而你看的是最终结果。你有大量「agent 改我脚本」的场景（assemble.py、build 脚本），正需要这种事后取证。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不装全套，只取一个检查：每次 agent 改完脚本，diff 里必须回答「断言变少了吗、校验变宽了吗」。把这条写进 SKILL.md 的验收段，接到已有的退出码 2 机制上。判据：一次「为了让测试通过而放宽校验」的改动会被当场拦下。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-corner" style="--a:#1F5FA8;--sec:#B02A46;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎥</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/Andymas82/QianNiao-FH8616-Camera-Research" target="_blank" rel="noopener" title="Andymas82/QianNiao-FH8616-Camera-Research">Andymas82/QianNiao-FH8616-Camera-Research</a></span>
+          <span class="one">把 6 美元的 Wi-Fi 云台摄像头拆到底：RTSP/ONVIF、嵌入式 Linux、本地 DS-CNN 语音识别、隐藏命令与固件提取，全部本地控制。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">PowerShell</span>
+        <span class="pill star">★ 106</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>README 给的是两台实机的实测过程：找 RTSP 地址与 ONVIF 端点、拿 shell、摸隐藏 HTTP 命令、读出本地语音关键词模型的量化权重、做固件提取；PowerShell 脚本做本地控制，不装厂商 App。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这是你「硬件 + 协议 + 固件」这条线的标准范文：从六块钱的设备开始，成本低、可复现、每一步都能写成 WP，比打一个随机靶机更适合练「从零摸清一个设备」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>买一台照做，只做四步：RTSP 探测 → ONVIF 枚举 → 提固件 → 找本地模型。产出写成一篇 WP 放进网安库，重点是「没有任何文档时怎么定位服务与凭据」。判据：不装厂商 App 也能出图并录像。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-dots" style="--a:#3776AB;--sec:#B02A46;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📦</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/ParityLock/VoidBox" target="_blank" rel="noopener" title="ParityLock/VoidBox">ParityLock/VoidBox</a></span>
+          <span class="one">跑在 Windows Sandbox 里的本地恶意样本分析台（Any.Run 风格）：行为监控、YARA 扫描、TLS SNI 与轻量抓包、剪贴板劫持看门狗、右键 VirusTotal 查询。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 66</span>
+        <span class="tg lic">MIT</span><span class="tg">blue-team</span><span class="tg">clickfix</span><span class="tg">cybersecurity</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>纯 Python <code>ctypes</code> + <code>winreg</code>，不装内核驱动，只依赖 PyQt5；在 Windows Sandbox 里起界面，样本在里面跑，外面看行为树与网络。适合快速三分（可疑 / 明显恶意 / 良性）。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你打 CTF 拿到样本、或要判断一个「破解版工具」是不是投毒时，用这个比裸跑安全得多；也和本周榜单那 237 个 Windows 落地页呼应——真想看它们做了什么，需要隔离环境。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>把它当「样本第一站」：所有来源不明的 exe 先进 Windows Sandbox + VoidBox，出行为树再决定要不要深看。配合 staticbench 的静态侧，形成动静两段。判据：任何陌生样本都不在宿主机上双击。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-diag" style="--a:#96701B;--sec:#B02A46;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧪</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/cbdcds0000-code/wretch-env" target="_blank" rel="noopener" title="cbdcds0000-code/wretch-env">cbdcds0000-code/wretch-env</a></span>
+          <span class="one">Node 侧的浏览器环境仿真与补环境框架：按真机形态复刻 window/document/navigator/WebGL 指纹与原型链，还能监听对任意 API 的访问。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">JavaScript</span>
+        <span class="pill star">★ 38</span>
+        <span class="tg lic">ISC</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>在 Node 里加载目标站的 JS，框架提供对齐 Chrome 146 的环境（属性描述符、键序、toString 形态、WebGL/Canvas 指纹），并记录脚本读了什么、读到的值是什么。作者自述是用来让挑战脚本轻量化适配。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这就是 JS 逆向（风控、加密参数、Web 题）里最费时间的那一步——补环境。你打 Web 方向迟早要碰 <code>reese84</code>、<code>px3</code> 这类，它把「缺哪个环境项」变成「能看见哪一项被读」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只当学习材料：拿一个公开的加密参数练习题，先自己补，卡住再对照它的环境清单。别用它去打真实站点（作者也写了仅限自有系统）。判据：能说出目标脚本读了 navigator 的哪 5 个属性才决定分支。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-band" style="--a:#B4532A;--sec:#B02A46;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🔧</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/techlinn/kestro" target="_blank" rel="noopener" title="techlinn/kestro">techlinn/kestro</a></span>
+          <span class="one">只列出控制流真正能到达的代码的 x86/x64 静态反汇编器：垃圾字节和假跳转骗不过它，PE、ELF、裸二进制都吃。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 21</span>
+        <span class="tg lic">MIT</span><span class="tg">anti-disassembly</span><span class="tg">disassembler</span><span class="tg">malware-analysis</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>从 release 取 Windows/Linux 单文件（Linux 版静态链接），<code>kestro &lt;file&gt;</code> 出反汇编；也能自己 <code>cargo build</code>。设计目标是可达性优先，所以不会把数据段当指令。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>CTF 逆向与样本初筛的第一把工具，尤其对花指令与垃圾字节型保护——线性扫描在这类样本上会产出大量假指令，而它直接按可达性剪枝。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>加进「样本第一站」：kestro 出可达代码 → 人看入口与导入 → 再决定上不上 IDA/Ghidra。别指望它有交叉引用与类型恢复（它不是反编译器）。判据：同一份花指令样本，它的输出行数明显少于线性扫描且没有假指令。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-dots" style="--a:#0E7E96;--sec:#B02A46;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧫</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/stvemillertime/staticbench" target="_blank" rel="noopener" title="stvemillertime/staticbench">stvemillertime/staticbench</a></span>
+          <span class="one">终端里的静态恶意样本工作台：把 YARA-X 命中、strings、原生解析结果合成一张带「流行度」的表，把罕见特征当场写成规则。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Go</span>
+        <span class="pill star">★ 21</span>
+        <span class="tg lic">Apache-2.0</span><span class="tg">malware-detection</span><span class="tg">mandiant-capa</span><span class="tg">strings</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>打开文件（只读映射，绝不执行），每行特征带两个徽章：在你的恶意样本库与良性样本库里各出现过几次。挑罕见项 → 写 YARA-X 规则 → 用自带语料回测，不出屏幕就能闭环。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>和 VoidBox 正好一静一动；对你判断「某个仓库或工具是否投毒」很实用——本周就有 34 个品牌软件落地页和 237 个 Windows 模板页，真要定性得靠规则而不是肉眼。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>建一个自己的小语料库：历次 CTF 遇到的样本与正常工具各收 20 个，之后任何新样本先看流行度再决定深挖。判据：能写出 3 条在自己语料上零误报的规则。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-rule" style="--a:#0E7E96;--sec:#B02A46;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🛡</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/WisteriaSniffer/awd-attack-defense" target="_blank" rel="noopener" title="WisteriaSniffer/awd-attack-defense">WisteriaSniffer/awd-attack-defense</a></span>
+          <span class="one">CTF AWD 的攻防一体工具箱：Web 控制台统一调度攻击流水线、自动收 flag 提交、流量分析、mTLS 通道，靶机一键防护，可选 LLM 研判。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Go</span>
+        <span class="pill star">★ 11</span>
+        
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>awd-web</code> 单文件自带前端，多项目并行；<code>awd-defender</code> 一条命令装到靶机，自动识别架构与 WebRoot，做文件监控、WebShell 检测、漏洞自检与应急备份。LLM 只做研判，破坏性处置仍需人工确认。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>AWD 是最像真实内网对抗的赛制，而你现在的准备偏单机。这套的价值不在自动化攻击，而在防守侧的最小闭环：文件监控 + WebShell 检测 + 备份恢复。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只拿 defender 部分：下次 AWD 前先在本地起一个靶机跑一遍，确认它不会误删正常文件、备份能真回滚。攻击自动化别用，容易把 flag 打飞。判据：模拟一次被写马，30 秒内告警且能恢复到干净快照。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#0E7E96;--sec:#B02A46;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🍯</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/eliwoodward/honey-artex" target="_blank" rel="noopener" title="eliwoodward/honey-artex">eliwoodward/honey-artex</a></span>
+          <span class="one">一个假 ARTEX 控制台：仿「暴露在公网的 AI 攻击平台」，把访问者登录、注册 MCP、跑命令的全过程记下来。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Go</span>
+        <span class="pill star">★ 10</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>一条命令起服务，页面与会话都仿 ARTEX 控制台；访客以为拿到了别人的攻击平台，实际每个动作（登录、填 LLM key、注册一个其实是 shell 命令的「MCP server」、用内置命令执行）都被记录。作者用它收集「这类控制台会被怎么滥用」的一手数据。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>和 ArtexPot 是一对：一个骗 agent，一个骗人。对你的价值是「蜜罐该骗什么」的判断——不是骗点击，而是骗出下一步动作。CTF 里出蜜罐题也是同一个思路。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只读代码不部署（公网蜜罐会招来真攻击，法律与处置成本都不划算）。要落地就在本地网络起一个，只观察你自己的扫描器行为——顺便验证你常用的目录爆破与接口探测会不会被这种假控制台记录。判据：能说出哪几个请求暴露了扫描器身份。</p></div>
+    </div></div></div>
+  </details>
+</article></div>
+</section><section id="s-agent" style="--c:#1D6FB8">
+  <div class="sh"><span class="num">03</span><h2>Agent</h2><span class="cnt">13 项</span></div>
+  <p class="ssub">把大栈压成单二进制、抗 AI 味的设计门禁、可编辑图表、为 agent 写代码的语言</p>
+  <div class="grid"><article class="card m-solid d-stripe" style="--a:#B4532A;--sec:#1D6FB8;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧊</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/wrong-nebula/forma" target="_blank" rel="noopener" title="wrong-nebula/forma">wrong-nebula/forma</a></span>
+          <span class="one">给 agent 用的 1.7MB 纯 Rust 无头 3D 建模引擎（Blender 无头模式的替代）：B-rep 建模、严格流形布尔、CLI + WASM + MCP。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 10.7k</span>
+        <span class="tg lic">GPL-3.0</span><span class="tg">3d</span><span class="tg">3mf</span><span class="tg">ai-agents</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>一个二进制或一个 MCP server，用声明式的 Forma-Pipe 语言描述建模步骤，配语义化的边/面选择器与事务化编辑，导出 STEP / glTF / 3MF。它替掉的是 953MB 的 Blender 栈和易碎的 <code>bpy</code> 脚本。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与「云大双校区 3D 地图」重合度最高：地图的建模部分不需要 Blender，需要的是「用数据生成几何 + 布尔 + 导出」。forma 的 pipe 语言正是「改数据不改模型」的落点。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>先只做一件事：用它的 MCP 把两校区建筑体块从轮廓生成一次，量三件事——生成耗时、导出 glTF 的体积、与现有 Three.js 场景的坐标是否对得上。别切整条流水线。判据：换一次建筑数据只改 pipe 文件。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-dots" style="--a:#B4532A;--sec:#1D6FB8;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🗂</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/openai/mcpfs" target="_blank" rel="noopener" title="openai/mcpfs">openai/mcpfs</a></span>
+          <span class="one">把 MCP server 挂成只读文件系统：本地 FUSE 挂载、或 virtio-fs 给 Linux 虚机，用 <code>cat</code>/<code>ls</code> 直接看资源与 skill 文件，用命令行跑工具。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 2.2k</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>本地 FUSE 挂载或 vhost-user virtio-fs；每个工具有对应命令，支持命名参数或 JSON 输入。官方标注是 demo、不能用于生产，而且挂载即解析 server 的目录——只挂你信任的 server。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>它解决的是「agent 的工具与文档散在各处」：skill 文件、参考文档、脚本如果都以一个目录出现，agent 就不用记路径。对 CTF 更直接——把一堆工具挂成 <code>/tools</code>，agent 用 <code>ls</code> 就能发现能力。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>在工作区试挂一个只读目录（论文库、skill 目录），验证两件事：agent 能否用 <code>ls</code>/<code>grep</code> 找到需要的文件；挂载失败时是否安全降级。别挂不可信的 MCP。判据：新会话里 agent 不再问「文件在哪」。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-corner" style="--a:#B4532A;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🏗</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/finiteloop/truss" target="_blank" rel="noopener" title="finiteloop/truss">finiteloop/truss</a></span>
+          <span class="one">一门为「agent 写代码」设计的语言：假设作者不是人，所以优化目标从「好写」换成「好验证、难写错、可审计」。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 853</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>读 spec 与示例，按它的约束写程序：强制的显式契约、可机检的不变量、拒绝隐式行为。工具链在仓库里，能编译并跑测试。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>和 paper-deep-reading 的 <code>assemble.py</code> 是同一个问题的两种答案：你现在用 Python 加断言加退出码来保证「报告不坏」，truss 直接把「不许坏」写进语言。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不迁移，只借它的约束清单：把「必须显式声明的输入 / 输出 / 不变量 / 失败行为」抄成 SKILL.md 的模板段，每次写脚本先填这四项。判据：一个脚本的失败路径能在不读实现的情况下被说清。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-corner" style="--a:#96701B;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎯</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/mocasus/unprompted" target="_blank" rel="noopener" title="mocasus/unprompted">mocasus/unprompted</a></span>
+          <span class="one">给 AI 编码 agent 的抗「AI 味」设计引擎：7 个经 WCAG 校验的版式原型、Tailwind v4 与 shadcn 导出，67 项证据门加自动修复，6 个 MCP 工具。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">JavaScript</span>
+        <span class="pill star">★ 696</span>
+        <span class="tg lic">MIT</span><span class="tg">accessibility</span><span class="tg">agent-skills</span><span class="tg">ai-agents</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>npx github:mocasus/unprompted</code>：选原型 → 生成页面 → 跑 67 项检查（对比度、间距节奏、层级、动效）→ 不通过就自动修。CLI 与 MCP 都能接进 Claude Code、Cursor。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你的所有 HTML 交付（周报、精读报告、地图、长图）都吃过「紫色渐变 AI 模板」的亏。这套是「把审美变成可断言的检查」，比反复换提示词可靠得多。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只取检查、不取生成：把 67 项里能自动判的（对比度、字级阶梯、间距一致性、焦点可见）抄成一份 <code>design_check.py</code>，接在出 HTML 之后跑。判据：周报页面至少过 50 项，且失败项带具体坐标。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-rule" style="--a:#96701B;--sec:#1D6FB8;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">👾</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/xikhar/pixelcore" target="_blank" rel="noopener" title="xikhar/pixelcore">xikhar/pixelcore</a></span>
+          <span class="one">做像素画的 Agent Skill：分层、有光、会动的像素场景与无缝循环，每一帧从通用原语合成，不用 sprite sheet。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">JavaScript</span>
+        <span class="pill star">★ 577</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>装成 skill，给它文字、照片、草图或截图，出任意帧尺寸与比例的像素动画（游戏、循环、海报、UI 屏）。因为每帧由深度平面、形体、光照等少量原语组合，能改参数重出而不是重画。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>心协物料偶尔需要像素风这种轻量视觉，比生成一张大图更可控：尺寸小、能循环、无版权风险。3D 地图的加载动画也能用它做一版。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在需要循环动效的地方用：做一张 128×128 的活动预告 GIF 或地图 loading。别拿它当海报主视觉（像素风不适合印刷）。判据：产物能无损放大，且循环首尾对齐。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-band" style="--a:#3776AB;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🔔</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/xuliang2024/wechat-notify-agent" target="_blank" rel="noopener" title="xuliang2024/wechat-notify-agent">xuliang2024/wechat-notify-agent</a></span>
+          <span class="one">自托管的企业微信与个人微信推送网关：一条 HTTP 请求，把 agent 与脚本的消息直接发到微信（Server酱 / PushPlus 的开源替代）。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 507</span>
+        <span class="tg lic">MIT</span><span class="tg">ai-agent</span><span class="tg">claude-code</span><span class="tg">codex</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>Docker 一键起服务，配好企业微信应用或公众号凭据，之后 <code>curl</code> 一个 endpoint 就推送；支持 Markdown、模板与失败重试，适合 CI/CD 与定时任务告警。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你的周报流水线、马原积分、靶机扫描全是「跑完没人知道」。这条能把「任务完成 / 失败」推到手机，而且不经过第三方中转，数据不出自己的服务器。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>第一个接的就是本自动化：publish 成功推一条带 Pages 链接的消息，失败推一条带错误码的。别成功失败都推，会变成噪音。判据：不打开电脑也知道本周报告有没有上线。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#3776AB;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🏘</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/hinderling/splat-to-model" target="_blank" rel="noopener" title="hinderling/splat-to-model">hinderling/splat-to-model</a></span>
+          <span class="one">把真实房间的 3D Gaussian Splat 变成能编辑、能碰撞、能动画的 Blender 模型：builder agent 建模、reviewer agent 验收，流程与模板都开源。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 292</span>
+        
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>输入一段扫描，先做无漂移的 splat，再由 builder 生成几何、reviewer 检查穿插碰撞与拓扑，最后进 Blender/Cycles 出可渲染资产；场景无关，按房间复用。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>如果 3D 地图要做「某个建筑内部」（图书馆、活动室），手机扫一圈加这套流程比手工建模快一个数量级；「builder + reviewer 双 agent」也是你该借的协作模式。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>先只做一次性实验：扫一间小教室（两分钟），看重建出的模型能否进 Three.js（面数、贴图、坐标）。真要用得先解决室内外坐标系对齐。判据：模型放上地图后，门窗位置与实景偏差小于半米。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#BE3E22;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🖥</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/xintu1314/screenbench" target="_blank" rel="noopener" title="xintu1314/screenbench">xintu1314/screenbench</a></span>
+          <span class="one">给编码 agent 的多屏 UI 设计系统与本地 MCP 可视工作台：真实设计 token、参考流程、弹簧微动效，还有点选 DOM 写批注回传。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">HTML</span>
+        <span class="pill star">★ 261</span>
+        <span class="tg lic">MIT</span><span class="tg">claude-code</span><span class="tg">codex</span><span class="tg">cursor</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>起本地 MCP 工作台，agent 生成页面后你在浏览器里点选元素写批注，批注作为结构化输入回给 agent；附带多屏断点与动效规范，避免生成千篇一律的模板。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你改 HTML 交付时最费劲的是「我说不清哪里不对」。点选加批注把「再往左一点」变成坐标与属性，正是论文报告与周报改版最需要的。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在改版期开工作台，平时别开（多一层服务就多一个坏点）。落地：给 report 模板做一次三屏（390/768/1440）走查，批注存成 <code>notes/&lt;date&gt;.md</code> 供下轮复用。判据：改版轮次从 3 轮降到 1 轮。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-dots" style="--a:#3776AB;--sec:#1D6FB8;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📐</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/MitchStares/drawio-design" target="_blank" rel="noopener" title="MitchStares/drawio-design">MitchStares/drawio-design</a></span>
+          <span class="one">让 agent 画出原生可编辑的 draw.io 图：52 种版式、品牌配置、明暗主题、自带检查器，可导出 PNG/SVG/PDF。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 228</span>
+        <span class="tg lic">MIT</span><span class="tg">agent-skills</span><span class="tg">architecture-diagrams</span><span class="tg">claude-code</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>装成 skill，一句话出 <code>.drawio</code> 源文件——不是截图，是还能继续拖的图形；带 <code>checker</code> 查重叠、越界与文字溢出，CLI 导出多格式。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你的精读报告、周报、网安 WP 都需要架构图与流程图，而现在多半是手画或截图。可编辑这一点很关键：图要跟着文字一起改。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>把「论文方法图」这一环交给它：读完后让 agent 出 drawio，再人工调。别让它画太复杂的拓扑（52 种是版式不是图论）。判据：改文字不用重画。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-diag" style="--a:#3776AB;--sec:#1D6FB8;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🕸</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/gee-fox/geefox" target="_blank" rel="noopener" title="gee-fox/geefox">gee-fox/geefox</a></span>
+          <span class="one">AI agent 驱动的可视化爬虫工作台：一句话生成、修复、迭代采集流程，带反检测浏览器、定时调度与数据中心。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 206</span>
+        <span class="tg">ai-agent</span><span class="tg">browser-automation</span><span class="tg">crawler</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>桌面应用，画布编排加对话式生成；执行引擎含真机与反检测浏览器，支持代理池、定时任务、数据入库。适合动态页面与交互式采集。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>CTF 的数据收集（资产、指纹、公开情报）与心协「往年活动素材回收」都能用；但「反检测浏览器」这条在授权范围之外别碰。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在授权目标上用：把网安库的资产清单整理做成一条定时采集（校方公开页面），验证稳定性。别用它打靶场之外的站点。判据：连续 7 天无人工干预仍能出数据。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-dots" style="--a:#B4532A;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📱</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/minpeter/agent-iphone" target="_blank" rel="noopener" title="minpeter/agent-iphone">minpeter/agent-iphone</a></span>
+          <span class="one">在 Linux 上操控真 iPhone：USB 或免 root 的 Wi-Fi CoreDevice 通道，读屏、点按、输入，CLI 与 MCP 都有，不需要 Mac、Xcode 或越狱。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">—</span>
+        <span class="pill star">★ 144</span>
+        
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>装 CLI 或起 MCP server，agent 通过 CoreDevice RSD 隧道拿屏幕帧与 HID 事件；README 标注部分能力还在做（例如输入法安全的粘贴板）。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>移动端 CTF 或 App 测试缺的正是「真机自动化」，这条把 iPhone 变成可脚本的设备；对 3D 地图的 iOS 适配测试也直接有用——真人点不到的地方让 agent 点。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在有 iPhone 时用，优先做回归脚本：地图页面在 iPhone 上打开 → 切场景 → 缩放 → 截图，四步跑通。别上真实账号。判据：一次跑完给出四张截图与耗时。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-rule" style="--a:#B26F0A;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🤖</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/egoist/oi" target="_blank" rel="noopener" title="egoist/oi">egoist/oi</a></span>
+          <span class="one">单个原生二进制的编码 agent：任何模型都能接，危险动作执行前先审，任何改动（含文件）都能回滚。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Zig</span>
+        <span class="pill star">★ 124</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>一条命令安装（Windows 有 ps1），<code>oi</code> 进 TUI、<code>/provider</code> 配 key；<code>oi log</code> 看历史；危险操作先确认再跑，改动可 rewind。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你现在的 agent 是「改完就改完了」，回滚靠 git 与手工备份。oi 的「rewind 含文件」是更细的粒度，对「脚本被改坏要立刻恢复」很实用。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不换主 agent，只借「改动可回滚」这一条：给自动化脚本目录加执行前快照（复制到 <code>.snapshot/&lt;ts&gt;/</code>），失败自动还原。判据：任何一次自动改动都能在 5 秒内回到上一版。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#3776AB;--sec:#1D6FB8;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎓</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/OrrrGE/cos-topconf-skill" target="_blank" rel="noopener" title="OrrrGE/cos-topconf-skill">OrrrGE/cos-topconf-skill</a></span>
+          <span class="one">元 Skill：把某方向的顶会论文或资料，按七阶段流水线提炼成一个自带反防御写作能力的领域 Skill，带机械原文回查与洁净室验收。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 100</span>
+        <span class="tg lic">MIT</span><span class="tg">academic-writing</span><span class="tg">agent-skills</span><span class="tg">antigravity</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>输入 Zotero 库、本地文件夹、BibTeX 或 arXiv，流程是去重 → 逐篇精读建卡 → 机械回查原文 → 跨文献统计 → 综合 → 三项验收，输出可增量更新的 Skill。明确针对「幻觉与串行」：编造基线、看错表格行、把预印本当共识。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这是 paper-deep-reading 的规模化版本：你解决「一篇读透」，它解决「一个方向读成能力」。你的四类批注与它的「精读建卡 + 机械回查」几乎同构，可以直接对照着补。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不装（七阶段太重），只借「机械原文回查」：给每张批注加一个「原文位置」字段（段落锚点加引文片段），assemble 时校验引文是否真在该段里。这一步能把赏析腔彻底挡掉。判据：任何一条批注的引文都能在原文里被字符串匹配到。</p></div>
+    </div></div></div>
+  </details>
+</article></div>
+</section><section id="s-ai" style="--c:#0E7A5F">
+  <div class="sh"><span class="num">04</span><h2>AI</h2><span class="cnt">12 项</span></div>
+  <p class="ssub">单卡从零训 326M、裸机视频推理、LLM 写的操作系统、有界显存 KV 缓存</p>
+  <div class="grid"><article class="card m-solid d-diag" style="--a:#3776AB;--sec:#0E7A5F;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">✨</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/luka0x12/Lyra" target="_blank" rel="noopener" title="luka0x12/Lyra">luka0x12/Lyra</a></span>
+          <span class="one">一个 14 岁学生在单张 RTX 3060 Ti（8GB）上从零训出 326M 参数模型：6.4B token 预训练加 SFT 加推理，全流水线开源。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 1.7k</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>仓库含数据流式加载、预训练、SFT 与终端聊天界面；权重在 HuggingFace（base 与 Instruct 两版）。按 README 复现，8GB 显存就够。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对你的价值是「最小可复现的完整 LLM 流水线」，比读论文实在：分词、注意力、训练循环、SFT、推理都在一个仓库里，可以逐段改。精读时遇到的「训练细节」终于有可跑的对照。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不要真训（几天 GPU 时间），做读加改：把训练循环抄进你的 GPT 笔记，只量一件事——把 batch 或 lr 改坏时 loss 曲线形状怎么变。判据：能解释「这个规模下 warmup 为什么必须有」。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-tint d-stripe" style="--a:#3776AB;--sec:#0E7A5F;--r:10px;--ang:135deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🔑</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/seeARMS/keystone" target="_blank" rel="noopener" title="seeARMS/keystone">seeARMS/keystone</a></span>
+          <span class="one">给 UniFi Protect 造一个虚拟 AI Key 与 AI Port：用本地模型做自然语言搜索、事件描述与第三方摄像头检测，替掉官方订阅。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 1.1k</span>
+        <span class="tg lic">Apache-2.0</span><span class="tg">ai-key</span><span class="tg">computer-vision</span><span class="tg">home-assistant</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>Docker 或虚机部署，接 Protect 的 ONVIF 与事件流；后端是 Ollama 加 pgvector，事件向量化后支持「找那辆白色面包车」这种查询，第三方摄像头也能接进来做检测。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与你的「设备 + 视觉」兴趣相关，但更实用的部分是「本地向量检索 + 事件描述」这套架子：心协的活动照片库也能用同样方式做「一句话找照片」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不装（要有 UniFi 设备）。只借检索结构：照片或截图 → 描述 → 向量 → 一句话查询。先在心协素材库做 50 张的小实验。判据：用一句话能找出上届活动的主视觉。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-diag" style="--a:#B33355;--sec:#0E7A5F;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎞</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/sfumato-ai/tela" target="_blank" rel="noopener" title="sfumato-ai/tela">sfumato-ai/tela</a></span>
+          <span class="one">MiniMax-H3 视频、音频与 16MP 静帧的裸机 C++20 加 CUDA 推理引擎：比 ComfyUI 快 81%，6GB 显存流式跑，单二进制、零 Python。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">C++</span>
+        <span class="pill star">★ 712</span>
+        
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>单二进制 CLI 与 server，吃 INT4/NVFP4 权重；支持 4–16MP 静帧、FL2VA、decoder-free pi-H3 1.5，另附 Agent Skill。作者的理由很直接：「agent 不会连节点，agent 跑代码。」</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这条对你「用 agent 生成海报素材」是关键：ComfyUI 的节点图 agent 玩不转，单命令行才行。心协招新背景图若走本地生成，这是可被脚本调用的形态。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在有 N 卡（12GB 以上）时试；先用它出一张 4MP 静帧，量「一条命令到出图」的耗时与显存峰值。别急着换掉现有生成链路，模型与权重绑得太紧。判据：agent 能用一条命令出图并落到指定目录。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-diag" style="--a:#B4532A;--sec:#0E7A5F;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🖥</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/DimitriFourny/vibeOS" target="_blank" rel="noopener" title="DimitriFourny/vibeOS">DimitriFourny/vibeOS</a></span>
+          <span class="one">一个 arm64 操作系统：Rust 从零写、带图形桌面、内核 739KiB、零依赖，代码全部由 LLM 写出。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Rust</span>
+        <span class="pill star">★ 679</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>在 QEMU 里跑；源码含内核、驱动、桌面与构建脚本。分工是 Claude Opus 5.5 写代码、Fable 5.2 做协调与 review（写 brief、审代码、在 QEMU 里验证、合并），没有一行是人手写的。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对你判断「agent 能承担多大的工程」有直接参考价值：它说明 LLM 能写 OS，但需要一个 coordinator 做 review 与 QEMU 验证。这正是你给自动化加验收步的依据。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不 build，读它的协作结构：brief → code → review → QEMU 验证 → merge。把它抄成你多步任务的分工模板（谁写、谁验、验什么）。判据：每个自动化都有独立的验证步，而不是写完就算完。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-corner" style="--a:#B26F0A;--sec:#0E7A5F;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧠</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/l0K1ngg/how-to-train-your-gpt-zh" target="_blank" rel="noopener" title="l0K1ngg/how-to-train-your-gpt-zh">l0K1ngg/how-to-train-your-gpt-zh</a></span>
+          <span class="one">从零手写 GPT 的中文教程：分词、注意力、训练、推理、LoRA/QLoRA/DPO 微调，每行代码都有中文注释，还补了国内可跑的配置。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Jupyter Notebook</span>
+        <span class="pill star">★ 448</span>
+        <span class="tg lic">MIT</span><span class="tg">chinese</span><span class="tg">deep-learning</span><span class="tg">from-scratch</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>Jupyter 章节式推进，从 tokenizer 到 attention 到训练循环再到微调；作者补了国内环境与显存受限的说明（用「中文版注」标出）。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>补底层的最短路径，和你的《计算机组成原理》复习是同一种方式：先跑通最小实现再谈优化。精读里所有「注意力变体」都能在这里找到基线。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只做前三章（分词、单头注意力、训一个 tiny 模型），把它做成一份可复现讲稿——你有「按文档顺序出讲稿」的习惯，这份正合适。判据：不看代码也能讲清 attention 的 QKV 从哪来、到哪去。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-corner" style="--a:#3776AB;--sec:#0E7A5F;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧬</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/HappyFox001/CleanJepa" target="_blank" rel="noopener" title="HappyFox001/CleanJepa">HappyFox001/CleanJepa</a></span>
+          <span class="one">纯 PyTorch 的极简 JEPA 与潜空间世界模型合集（I-JEPA、V-JEPA、DINO-WM、LeWM、LpWM），没有框架臃肿，面向研究者。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 432</span>
+        <span class="tg lic">MIT</span><span class="tg">deep-learning</span><span class="tg">i-jepa</span><span class="tg">jepa</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>每种方法一个可读实现加训练脚本加第一个实验；改几行就能换编码器或预测目标。适合对着论文读代码。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与 paper-deep-reading 天生一对：你读的「世界模型 / JEPA」类论文，这里有一份能跑的对照实现，可以验证「论文说的预测目标是潜空间还是像素」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>挑一篇正在读的 JEPA 论文，用它的实现跑最小配置（小图、少步），把论文图 2 的曲线复现一次。判据：能指出论文没写清、但代码里必须选的那个超参。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-diag" style="--a:#3776AB;--sec:#0E7A5F;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎬</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/Steller-Chen/VideoRSI-code" target="_blank" rel="noopener" title="Steller-Chen/VideoRSI-code">Steller-Chen/VideoRSI-code</a></span>
+          <span class="one">视频生成的可验证自改进：每一镜是导演写的 3D 场景程序，渲染出来由验证器打分，据此改程序而不是改像素。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 318</span>
+        <span class="tg lic">Apache-2.0</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>仓库含场景程序、渲染管线、验证器与自改进循环；示例是一整部短片，每个镜头一段程序。核心是「改进发生在代码层，判据在渲染结果」。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这条给你的自动化一个方法论：想让产物变好，别改提示词，改「生成产物的程序」并用可计算的判据卡。周报排版、地图相机路径都能这么迭代。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>借它的循环写一个最小版：给地图某条漫游路径定三个判据（不出界、不穿模、停留够久），让 agent 改参数直到全过。判据：改的是参数文件，不是手调每一帧。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-rule" style="--a:#3776AB;--sec:#0E7A5F;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🎧</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/QwenAudio/Qwen-Audio-Jev" target="_blank" rel="noopener" title="QwenAudio/Qwen-Audio-Jev">QwenAudio/Qwen-Audio-Jev</a></span>
+          <span class="one">音频加问题加候选答案空间 → 直接给结构化决策：专用决策头一次前向出概率或评分，不生成自由文本，也不用解析答案。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 254</span>
+        <span class="tg lic">MIT</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>有技术报告、HuggingFace 与 ModelScope 权重（含 Tiny 版）、在线 demo；输入是音频与「问题加答案空间」，输出是每项的概率。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>对「组会录音 / 访谈」这类场景，它比「先转文字再让模型判断」稳：直接问「这段是不是在讲方法」并给概率。也适合做语音类 CTF 题的分档。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>用它替换流水线里最不确定的那一段：先在小样本（10 段组会录音）上比「Jev 直接判」与「ASR 后判」的一致率。判据：分歧样本能人工裁定谁对。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-corner" style="--a:#B33355;--sec:#0E7A5F;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🍎</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/paoloanzn/ane-native" target="_blank" rel="noopener" title="paoloanzn/ane-native">paoloanzn/ane-native</a></span>
+          <span class="one">从 C/C++ 直接用 Apple Neural Engine 做推理：可以只建计算图让 SDK 生成 MIL，也可以自己写 MIL 并打包权重。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">C++</span>
+        <span class="pill star">★ 229</span>
+        <span class="tg lic">BSD-3-Clause</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>两条路径：<code>examples/graph/</code> 用算子建图（matmul、add、relu），SDK 生成 MIL 并打包权重；<code>examples/mil/</code> 直接喂 MIL 文本。适合在 Mac 上做低功耗常驻推理。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>如果以后在地图或素材工具里要「本地小模型常驻」（分类、抠图），ANE 比 GPU 省电；但它绑死 macOS，跨平台方案仍然只有 ONNX。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只做一次基准：同一个 tiny 模型在 ANE 与 CPU 上的延迟与功耗。判据：能量化「省多少」才有采用价值，否则就留在笔记里。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-flat d-corner" style="--a:#3776AB;--sec:#0E7A5F;--r:14px;--ang:110deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🧮</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/zellige-ai/basinkv" target="_blank" rel="noopener" title="zellige-ai/basinkv">zellige-ai/basinkv</a></span>
+          <span class="one">把 KV 缓存从显存赶到内存或 NVMe 的稀疏方案：每个全注意力头固定工作集（默认 2048 token），完整历史留在 pinned RAM 或 SSD，兼容 llama.cpp / SGLang / vLLM V1。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 209</span>
+        <span class="tg">apple-silicon</span><span class="tg">cuda</span><span class="tg">inference</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>换掉解码时的 KV 管理，不动权重、不重训；被换出的块按分数保留，解码仍走原生 FlashAttention / FlashInfer 内核（在 CUDA graph 里）。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>你本地跑长上下文（整本论文、整个仓库）时显存是硬约束；这条让「上下文变长而显存不变」成为配置项，而不是换模型。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只在需要一次读完整篇 PDF 加全部参考文献时开；先量三个数：显存峰值、首 token 延迟、答案质量是否掉。判据：显存降一半而答案不退步。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-outline d-stripe" style="--a:#3776AB;--sec:#0E7A5F;--r:4px;--ang:180deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">🚗</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/niconielsen32/open-reality-view" target="_blank" rel="noopener" title="niconielsen32/open-reality-view">niconielsen32/open-reality-view</a></span>
+          <span class="one">特斯拉 Reality View 的独立复现：环视相机流输入，输出一个「不存在的虚拟相机」视角下的写实第三人称画面，含动态车辆与行人。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 160</span>
+        <span class="tg">argoverse</span><span class="tg">autonomous-driving</span><span class="tg">gaussian-splatting</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p>用 Argoverse 数据加高斯泼溅加世界模型做因果流式渲染；仓库给训练与推理脚本。许可限非商业研究。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>与 3D 地图是「另一个尺度」的同一问题：只有稀疏观测时怎么重建连续场景。它的「因果流式」正好对应地图的「边走边加载」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>只读方法不跑（要自动驾驶数据集与算力）。可借的是它的评估口径：新视角合成的质量怎么量——除了 PSNR 还要看跨视角一致性。把这套口径写进地图的性能说明。</p></div>
+    </div></div></div>
+  </details>
+</article><article class="card m-solid d-band" style="--a:#3776AB;--sec:#0E7A5F;--r:18px;--ang:150deg">
+  <details>
+    <summary>
+      <span class="strip"></span>
+      <span class="head">
+        <span class="ic">📚</span>
+        <span class="tt">
+          <span class="nm"><a href="https://github.com/NandhaKishorM/sthiti" target="_blank" rel="noopener" title="NandhaKishorM/sthiti">NandhaKishorM/sthiti</a></span>
+          <span class="one">一个「一次学一条事实、并且不忘旧知识」的语言模型项目：有答案能学，没答案也能学，声称零遗忘。</span>
+        </span>
+        <span class="cv" aria-hidden="true"></span>
+      </span>
+      <span class="meta">
+        <span class="pill lang">Python</span>
+        <span class="pill star">★ 159</span>
+        <span class="tg lic">Apache-2.0</span><span class="tg">ai-safety</span><span class="tg">continual-learning</span><span class="tg">interpretability</span>
+      </span>
+    </summary>
+    <div class="wrap"><div class="wrap2"><div class="bd">
+      <div class="blk"><h4>能怎么用</h4><p><code>pip install sthiti</code>，加载 HF 模型后按 API 逐条注入事实；仓库给方法说明、结果与限制，定位是从嵌入空间走向安全超级智能的开放项目。</p></div>
+      <div class="blk f"><h4>能否结合当前 agent 实际</h4><p>这正好是你记忆系统的理论版本：现在靠「追加日志 + 摘要」做记忆，它在权重与嵌入层做。读它能帮你判断「哪些该进权重、哪些只该进检索」。</p></div>
+      <div class="blk o"><h4>如何优化当前 agent 任务处理</h4><p>不引入依赖，只借判据：给记忆分层定三条规则——事实（长期不变）进 MEMORY.md、事件（一次性）进日志、过程（可丢弃）不进。判据：三个月后打开 MEMORY.md 仍然只有结论，没有流水账。</p></div>
+    </div></div></div>
+  </details>
+</article></div>
+</section>
+</main>
+
+<div class="tails">
+  <div class="wrapc">
+    <h2><i></i>本周观察</h2>
+    <p>两条线。① AI 攻击代理成了猎物：ArtexPot 拿 agent「到手就用」反打它的容器，redcat 逼观察先立假设再验证据，NERFAudit 专查静默降级——防守方开始给 agent 做取证。② 大栈压成单文件：forma 用 1.7MB 替 953MB 的 Blender，tela 用单二进制替掉节点图，因为 agent 只跑代码。污染变成 237 个 Windows 落地页。</p>
+    <div class="note filt">🧹 本轮去噪：2,521 候选 → 1,917 可用。本周污染换了形态——「<b>Name: blurb … for Windows 10/11, with …</b>」
+    模板页 237 个（语言多半标 Rust、星数齐刷刷落在 100–119），品牌软件页 34 个；另有刷星集群 68、GTA/Xbox 重编译集群 36、
+    破解与营销页 139、同名模板家族 31。识别这类页最省事的信号是<b>星数整齐 + 描述模板 + 语言与内容不符</b>。</div>
+    <div class="note">📦 已归档：<a href="https://github.com/Maisukrajima/github-weekly-brief/blob/main/report-20261206.html" target="_blank" rel="noopener">report-20261206.html</a>
+    　｜　在线预览：<a href="https://maisukrajima.github.io/github-weekly-brief/report-20261206.html" target="_blank" rel="noopener">GitHub Pages</a>
+    　｜　索引：<a href="https://maisukrajima.github.io/github-weekly-brief/index.html" target="_blank" rel="noopener">历周归档</a></div>
+  </div>
+</div>
+
+<footer>
+  由 WorkBuddy + github-weekly-brief 流程自动生成 · 卡片点击（或 Tab 聚焦后回车）展开详情 · 星数与语言取自 GitHub API 实际返回（2026-12-06 抓取）· 已人工剔除刷星集群 / 破解安装包 / 营销页
+</footer>
+<script>
+(function(){
+  var q=document.getElementById('q');
+  function filter(){
+    var kw=(q&&q.value||'').trim().toLowerCase();
+    document.querySelectorAll('.card').forEach(function(c){
+      c.style.display=(kw&&c.textContent.toLowerCase().indexOf(kw)<0)?'none':'';
+    });
+    document.querySelectorAll('section').forEach(function(s){
+      var vis=s.querySelectorAll('.card:not([style*="none"])').length;
+      s.style.display=vis?'':'none';
+    });
+  }
+  if(q){q.addEventListener('input',filter);q.addEventListener('search',filter);}
+  document.querySelectorAll('summary a').forEach(function(a){
+    a.addEventListener('click',function(e){e.stopPropagation();});
+  });
+  var all=document.getElementById('toggleAll');
+  if(all){all.addEventListener('click',function(){
+    var ds=document.querySelectorAll('.card details');
+    var anyClosed=Array.prototype.some.call(ds,function(d){return !d.open;});
+    ds.forEach(function(d){d.open=anyClosed;});
+    all.textContent=anyClosed?'全部收起':'全部展开';
+  });}
+  var top=document.getElementById('toTop');
+  if(top){top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&q&&q.value){q.value='';filter();q.blur();}
+  });
+})();
+</script>
+</body>
+</html>
