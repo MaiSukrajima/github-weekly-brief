@@ -10,12 +10,13 @@
 ## 入口
 
 - 索引页：<https://maisukrajima.github.io/github-weekly-brief/>
-- 最新一期：<https://maisukrajima.github.io/github-weekly-brief/report-20261130.html>
+- 最新一期：<https://maisukrajima.github.io/github-weekly-brief/report-20261206.html>
 
 ## 归档
 
 | 周次 | 日期 | 项目数 | 报告 |
 | --- | --- | --- | --- |
+| W49 | 2026-12-06 | 53 | [report-20261206.html](report-20261206.html) |
 | W48 | 2026-11-30 | 50 | [report-20261130.html](report-20261130.html) |
 | W47 | 2026-11-22 | 61 | [report-20261122.html](report-20261122.html) |
 | W46 | 2026-11-15 | 41 | [report-20261115.html](report-20261115.html) |
